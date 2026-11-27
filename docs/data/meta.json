@@ -1,0 +1,329 @@
+{
+  "layers": [
+    {
+      "id": "1901_1930",
+      "period": "1901_1930",
+      "ssp": {},
+      "future": false
+    },
+    {
+      "id": "1931_1960",
+      "period": "1931_1960",
+      "ssp": {},
+      "future": false
+    },
+    {
+      "id": "1961_1990",
+      "period": "1961_1990",
+      "ssp": {},
+      "future": false
+    },
+    {
+      "id": "1991_2020",
+      "period": "1991_2020",
+      "ssp": {},
+      "future": false
+    },
+    {
+      "id": "2041_2070_ssp119",
+      "period": "2041_2070",
+      "ssp": "ssp119",
+      "future": true
+    },
+    {
+      "id": "2041_2070_ssp126",
+      "period": "2041_2070",
+      "ssp": "ssp126",
+      "future": true
+    },
+    {
+      "id": "2041_2070_ssp245",
+      "period": "2041_2070",
+      "ssp": "ssp245",
+      "future": true
+    },
+    {
+      "id": "2041_2070_ssp370",
+      "period": "2041_2070",
+      "ssp": "ssp370",
+      "future": true
+    },
+    {
+      "id": "2041_2070_ssp434",
+      "period": "2041_2070",
+      "ssp": "ssp434",
+      "future": true
+    },
+    {
+      "id": "2041_2070_ssp460",
+      "period": "2041_2070",
+      "ssp": "ssp460",
+      "future": true
+    },
+    {
+      "id": "2041_2070_ssp585",
+      "period": "2041_2070",
+      "ssp": "ssp585",
+      "future": true
+    },
+    {
+      "id": "2071_2099_ssp119",
+      "period": "2071_2099",
+      "ssp": "ssp119",
+      "future": true
+    },
+    {
+      "id": "2071_2099_ssp126",
+      "period": "2071_2099",
+      "ssp": "ssp126",
+      "future": true
+    },
+    {
+      "id": "2071_2099_ssp245",
+      "period": "2071_2099",
+      "ssp": "ssp245",
+      "future": true
+    },
+    {
+      "id": "2071_2099_ssp370",
+      "period": "2071_2099",
+      "ssp": "ssp370",
+      "future": true
+    },
+    {
+      "id": "2071_2099_ssp434",
+      "period": "2071_2099",
+      "ssp": "ssp434",
+      "future": true
+    },
+    {
+      "id": "2071_2099_ssp460",
+      "period": "2071_2099",
+      "ssp": "ssp460",
+      "future": true
+    },
+    {
+      "id": "2071_2099_ssp585",
+      "period": "2071_2099",
+      "ssp": "ssp585",
+      "future": true
+    }
+  ],
+  "periods": ["1901_1930", "1931_1960", "1961_1990", "1991_2020", "2041_2070", "2071_2099"],
+  "ssps": ["ssp119", "ssp126", "ssp245", "ssp370", "ssp434", "ssp460", "ssp585"],
+  "pairs": ["1901_1930>1931_1960", "1901_1930>1961_1990", "1901_1930>1991_2020", "1901_1930>2041_2070_ssp119", "1901_1930>2041_2070_ssp126", "1901_1930>2041_2070_ssp245", "1901_1930>2041_2070_ssp370", "1901_1930>2041_2070_ssp434", "1901_1930>2041_2070_ssp460", "1901_1930>2041_2070_ssp585", "1901_1930>2071_2099_ssp119", "1901_1930>2071_2099_ssp126", "1901_1930>2071_2099_ssp245", "1901_1930>2071_2099_ssp370", "1901_1930>2071_2099_ssp434", "1901_1930>2071_2099_ssp460", "1901_1930>2071_2099_ssp585", "1931_1960>1961_1990", "1931_1960>1991_2020", "1931_1960>2041_2070_ssp119", "1931_1960>2041_2070_ssp126", "1931_1960>2041_2070_ssp245", "1931_1960>2041_2070_ssp370", "1931_1960>2041_2070_ssp434", "1931_1960>2041_2070_ssp460", "1931_1960>2041_2070_ssp585", "1931_1960>2071_2099_ssp119", "1931_1960>2071_2099_ssp126", "1931_1960>2071_2099_ssp245", "1931_1960>2071_2099_ssp370", "1931_1960>2071_2099_ssp434", "1931_1960>2071_2099_ssp460", "1931_1960>2071_2099_ssp585", "1961_1990>1991_2020", "1961_1990>2041_2070_ssp119", "1961_1990>2041_2070_ssp126", "1961_1990>2041_2070_ssp245", "1961_1990>2041_2070_ssp370", "1961_1990>2041_2070_ssp434", "1961_1990>2041_2070_ssp460", "1961_1990>2041_2070_ssp585", "1961_1990>2071_2099_ssp119", "1961_1990>2071_2099_ssp126", "1961_1990>2071_2099_ssp245", "1961_1990>2071_2099_ssp370", "1961_1990>2071_2099_ssp434", "1961_1990>2071_2099_ssp460", "1961_1990>2071_2099_ssp585", "1991_2020>2041_2070_ssp119", "1991_2020>2041_2070_ssp126", "1991_2020>2041_2070_ssp245", "1991_2020>2041_2070_ssp370", "1991_2020>2041_2070_ssp434", "1991_2020>2041_2070_ssp460", "1991_2020>2041_2070_ssp585", "1991_2020>2071_2099_ssp119", "1991_2020>2071_2099_ssp126", "1991_2020>2071_2099_ssp245", "1991_2020>2071_2099_ssp370", "1991_2020>2071_2099_ssp434", "1991_2020>2071_2099_ssp460", "1991_2020>2071_2099_ssp585", "2041_2070_ssp119>2071_2099_ssp119", "2041_2070_ssp126>2071_2099_ssp126", "2041_2070_ssp245>2071_2099_ssp245", "2041_2070_ssp370>2071_2099_ssp370", "2041_2070_ssp434>2071_2099_ssp434", "2041_2070_ssp460>2071_2099_ssp460", "2041_2070_ssp585>2071_2099_ssp585"],
+  "legend": [
+    {
+      "id": 1,
+      "code": "Af",
+      "name_es": "Tropical, selva lluviosa",
+      "name_en": "Tropical, rainforest",
+      "hex": "#0000FF"
+    },
+    {
+      "id": 2,
+      "code": "Am",
+      "name_es": "Tropical, monzónico",
+      "name_en": "Tropical, monsoon",
+      "hex": "#0078FF"
+    },
+    {
+      "id": 3,
+      "code": "Aw",
+      "name_es": "Tropical, sabana",
+      "name_en": "Tropical, savannah",
+      "hex": "#46AAFA"
+    },
+    {
+      "id": 4,
+      "code": "BWh",
+      "name_es": "Árido, desierto cálido",
+      "name_en": "Arid, desert, hot",
+      "hex": "#FF0000"
+    },
+    {
+      "id": 5,
+      "code": "BWk",
+      "name_es": "Árido, desierto frío",
+      "name_en": "Arid, desert, cold",
+      "hex": "#FF9696"
+    },
+    {
+      "id": 6,
+      "code": "BSh",
+      "name_es": "Árido, estepa cálida",
+      "name_en": "Arid, steppe, hot",
+      "hex": "#F5A500"
+    },
+    {
+      "id": 7,
+      "code": "BSk",
+      "name_es": "Árido, estepa fría",
+      "name_en": "Arid, steppe, cold",
+      "hex": "#FFDC64"
+    },
+    {
+      "id": 8,
+      "code": "Csa",
+      "name_es": "Templado, verano seco y caluroso",
+      "name_en": "Temperate, dry summer, hot summer",
+      "hex": "#FFFF00"
+    },
+    {
+      "id": 9,
+      "code": "Csb",
+      "name_es": "Templado, verano seco y templado",
+      "name_en": "Temperate, dry summer, warm summer",
+      "hex": "#C8C800"
+    },
+    {
+      "id": 10,
+      "code": "Csc",
+      "name_es": "Templado, verano seco y fresco",
+      "name_en": "Temperate, dry summer, cold summer",
+      "hex": "#969600"
+    },
+    {
+      "id": 11,
+      "code": "Cwa",
+      "name_es": "Templado, invierno seco y verano caluroso",
+      "name_en": "Temperate, dry winter, hot summer",
+      "hex": "#96FF96"
+    },
+    {
+      "id": 12,
+      "code": "Cwb",
+      "name_es": "Templado, invierno seco y verano templado",
+      "name_en": "Temperate, dry winter, warm summer",
+      "hex": "#64C864"
+    },
+    {
+      "id": 13,
+      "code": "Cwc",
+      "name_es": "Templado, invierno seco y verano fresco",
+      "name_en": "Temperate, dry winter, cold summer",
+      "hex": "#329632"
+    },
+    {
+      "id": 14,
+      "code": "Cfa",
+      "name_es": "Templado, sin estación seca, verano caluroso",
+      "name_en": "Temperate, no dry season, hot summer",
+      "hex": "#C8FF50"
+    },
+    {
+      "id": 15,
+      "code": "Cfb",
+      "name_es": "Templado, sin estación seca, verano templado",
+      "name_en": "Temperate, no dry season, warm summer",
+      "hex": "#64FF50"
+    },
+    {
+      "id": 16,
+      "code": "Cfc",
+      "name_es": "Templado, sin estación seca, verano fresco",
+      "name_en": "Temperate, no dry season, cold summer",
+      "hex": "#32C800"
+    },
+    {
+      "id": 17,
+      "code": "Dsa",
+      "name_es": "Frío, verano seco y caluroso",
+      "name_en": "Cold, dry summer, hot summer",
+      "hex": "#FF00FF"
+    },
+    {
+      "id": 18,
+      "code": "Dsb",
+      "name_es": "Frío, verano seco y templado",
+      "name_en": "Cold, dry summer, warm summer",
+      "hex": "#C800C8"
+    },
+    {
+      "id": 19,
+      "code": "Dsc",
+      "name_es": "Frío, verano seco y fresco",
+      "name_en": "Cold, dry summer, cold summer",
+      "hex": "#963296"
+    },
+    {
+      "id": 20,
+      "code": "Dsd",
+      "name_es": "Frío, verano seco, invierno muy frío",
+      "name_en": "Cold, dry summer, very cold winter",
+      "hex": "#966496"
+    },
+    {
+      "id": 21,
+      "code": "Dwa",
+      "name_es": "Frío, invierno seco, verano caluroso",
+      "name_en": "Cold, dry winter, hot summer",
+      "hex": "#AAAFFF"
+    },
+    {
+      "id": 22,
+      "code": "Dwb",
+      "name_es": "Frío, invierno seco, verano templado",
+      "name_en": "Cold, dry winter, warm summer",
+      "hex": "#5A78DC"
+    },
+    {
+      "id": 23,
+      "code": "Dwc",
+      "name_es": "Frío, invierno seco, verano fresco",
+      "name_en": "Cold, dry winter, cold summer",
+      "hex": "#4B50B4"
+    },
+    {
+      "id": 24,
+      "code": "Dwd",
+      "name_es": "Frío, invierno seco muy frío",
+      "name_en": "Cold, dry winter, very cold winter",
+      "hex": "#320087"
+    },
+    {
+      "id": 25,
+      "code": "Dfa",
+      "name_es": "Frío, sin estación seca, verano caluroso",
+      "name_en": "Cold, no dry season, hot summer",
+      "hex": "#00FFFF"
+    },
+    {
+      "id": 26,
+      "code": "Dfb",
+      "name_es": "Frío, sin estación seca, verano templado",
+      "name_en": "Cold, no dry season, warm summer",
+      "hex": "#37C8FF"
+    },
+    {
+      "id": 27,
+      "code": "Dfc",
+      "name_es": "Frío, sin estación seca, verano fresco",
+      "name_en": "Cold, no dry season, cold summer",
+      "hex": "#007D7D"
+    },
+    {
+      "id": 28,
+      "code": "Dfd",
+      "name_es": "Frío, sin estación seca, invierno muy frío",
+      "name_en": "Cold, no dry season, very cold winter",
+      "hex": "#00465F"
+    },
+    {
+      "id": 29,
+      "code": "ET",
+      "name_es": "Polar, tundra",
+      "name_en": "Polar, tundra",
+      "hex": "#B2B2B2"
+    },
+    {
+      "id": 30,
+      "code": "EF",
+      "name_es": "Polar, hielo",
+      "name_en": "Polar, frost",
+      "hex": "#666666"
+    }
+  ],
+  "source": "Beck et al. (2023) Scientific Data 10, 724. doi:10.1038/s41597-023-02549-6",
+  "generated": "2026-11-27"
+}
