@@ -25,6 +25,7 @@
   </div>
   <div class="top-actions">
     <button id="btn-share" class="ghost" title="Copiar enlace a esta vista">Copiar enlace</button>
+    <button id="btn-qr" class="ghost" title="Abrir el visor en el celular">QR</button>
     <button id="btn-about" class="ghost">Acerca de</button>
   </div>
 </header>
@@ -127,6 +128,23 @@
   <form method="dialog"><button class="primary">Cerrar</button></form>
 </dialog>
 
+<dialog id="dlg-qr">
+  <h3>Abrir en el celular</h3>
+  <p>Escanee el código con la cámara del celular.</p>
+  <div id="qr-box" style="text-align:center;margin:12px 0"></div>
+  <p class="muted" style="text-align:center">psarricolea.github.io/clima_sudamerica</p>
+  <form method="dialog"><button class="primary">Cerrar</button></form>
+</dialog>
+<script>
+  (function () {
+    // QR (37x37) de https://psarricolea.github.io/clima_sudamerica/
+    var H = "0000000000000000000fe503d3f84100d45042eb2a7eba175d0455d0baffc92e8415f1a1043faaaaafe001353d000be76533e06a4e6e9b40e8ff132c0428aff1e0538298dc806b89292c0b9d6239c179f64fcc08bd94258818e858bb40af3ca86c113490dbc0db04244d8447ee49142de28c83c169d57c2f083e652ff8006e2c4543f99d2eac10548d31f0ba8b8efc05d7b90a642ebe63bd0104d208dc0fea743d500000000000000000000", N = 37, d = "";
+    var b = H.split("").map(function (c) { return parseInt(c, 16).toString(2).padStart(4, "0"); }).join("");
+    for (var i = 0; i < N * N; i++) if (b[i] === "1") d += "M" + (i % N) + " " + Math.floor(i / N) + "h1v1h-1z";
+    document.getElementById("qr-box").innerHTML = '<svg viewBox="0 0 ' + N + ' ' + N + '" width="220" height="220" shape-rendering="crispEdges" role="img" aria-label="Código QR del visor"><rect width="' + N + '" height="' + N + '" fill="#fff"/><path d="' + d + '" fill="#000"/></svg>';
+    document.getElementById("btn-qr").addEventListener("click", function () { document.getElementById("dlg-qr").showModal(); });
+  })();
+</script>
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="vendor/d3.min.js"></script>
 <script src="vendor/d3-sankey.min.js"></script>
