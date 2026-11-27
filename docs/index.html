@@ -1,93 +1,116 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
 <title>Transiciones climáticas Köppen-Geiger · Sudamérica</title>
 <meta name="author" content="Pablo Sarricolea">
 <meta name="description" content="Explorador de transiciones entre climas Köppen-Geiger en Sudamérica, 1901–2099, por país y región, a partir de Beck et al. (2023).">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="css/app.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 30%22%3E%3Cpath d=%22M2 4C14 4 14 15 26 15H38%22 stroke=%22%2346aafa%22 stroke-width=%225%22 fill=%22none%22/%3E%3Cpath d=%22M2 26C14 26 14 4 26 4H38%22 stroke=%22%23f5a500%22 stroke-width=%225%22 fill=%22none%22/%3E%3C/svg%3E">
+<script>try { var t = localStorage.getItem("kg-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
 </head>
 <body>
 <header class="topbar">
   <div class="brand">
     <svg class="logo" viewBox="0 0 40 30" aria-hidden="true">
       <path d="M2 4 C14 4 14 15 26 15 L38 15" stroke="#46aafa" stroke-width="5" fill="none"/>
-      <path d="M2 15 C14 15 14 26 26 26 L38 26" stroke="#c8ff50" stroke-width="5" fill="none"/>
+      <path d="M2 15 C14 15 14 26 26 26 L38 26" stroke="#8fd14f" stroke-width="5" fill="none"/>
       <path d="M2 26 C14 26 14 4 26 4 L38 4" stroke="#f5a500" stroke-width="5" fill="none"/>
     </svg>
     <div>
-      <div class="brand-title">Transiciones climáticas Köppen-Geiger</div>
-      <div class="brand-sub">SUDAMÉRICA · 1901–2099 · VISOR: PABLO SARRICOLEA</div>
+      <div class="brand-title">Transiciones climáticas <span class="nowrap">Köppen-Geiger</span></div>
+      <div class="brand-sub">Sudamérica · 1901–2099 · Visor: Pablo Sarricolea</div>
     </div>
   </div>
   <div class="top-actions">
-    <button id="btn-share" class="ghost" title="Copiar enlace a esta vista">Copiar enlace</button>
-    <button id="btn-qr" class="ghost" title="Abrir el visor en el celular">QR</button>
-    <button id="btn-about" class="ghost">Acerca de</button>
+    <button id="btn-theme" class="icon" title="Cambiar tema claro/oscuro" aria-label="Cambiar tema claro/oscuro"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg></button>
+    <button id="btn-share" class="ghost" title="Copiar enlace a esta vista"><span class="i">🔗</span><span class="t">Copiar enlace</span></button>
+    <button id="btn-qr" class="ghost hide-mobile" title="Abrir el visor en el celular">QR</button>
+    <button id="btn-about" class="ghost" title="Acerca de"><span class="i">?</span><span class="t">Acerca de</span></button>
   </div>
 </header>
 
 <main class="layout">
   <aside class="panel" id="panel">
-    <section class="block">
-      <label class="lbl" for="sel-country">Territorio</label>
-      <div class="row2">
-        <select id="sel-country" aria-label="País"></select>
-        <select id="sel-region" aria-label="Región"></select>
+    <section class="controls">
+      <div class="field">
+        <label class="lbl" for="sel-country">1 · Territorio</label>
+        <div class="row2">
+          <select id="sel-country" aria-label="País"></select>
+          <select id="sel-region" aria-label="Región"></select>
+        </div>
+        <p class="hint">También puede tocar el mapa para elegir un país o región.</p>
       </div>
-      <p class="hint">También puede hacer clic en el mapa para elegir un país o una región.</p>
+
+      <div class="field">
+        <div class="lbl">2 · Periodos a comparar</div>
+        <div class="row2">
+          <label class="mini">Desde<select id="sel-from"></select></label>
+          <label class="mini">Hasta<select id="sel-to"></select></label>
+        </div>
+        <div class="presets" id="presets"></div>
+      </div>
+
+      <div class="field" id="ssp-block">
+        <label class="lbl" for="sel-ssp">3 · Escenario de emisiones</label>
+        <select id="sel-ssp"></select>
+        <p class="hint" id="ssp-desc"></p>
+      </div>
+
+      <div class="field">
+        <div class="lbl">Nivel de detalle</div>
+        <div class="seg wide" role="group" aria-label="Nivel de clases" id="seg-level">
+          <button data-level="all" class="on">30 clases climáticas</button>
+          <button data-level="main">5 grupos principales</button>
+        </div>
+      </div>
     </section>
 
-    <section class="block">
-      <div class="lbl">Periodos <span class="muted" id="period-label"></span></div>
-      <div class="range" id="period-range"></div>
-    </section>
-
-    <section class="block" id="ssp-block">
-      <div class="lbl">Escenario SSP <span class="muted" id="ssp-note"></span></div>
-      <div class="ssp-buttons" id="ssp-buttons"></div>
-    </section>
-
+    <section class="summary" id="summary" aria-live="polite"></section>
     <section class="kpis" id="kpis"></section>
+    <section class="selbox" id="selbox" hidden></section>
 
-    <section class="card">
-      <div class="card-head">
-        <div>
-          <div class="card-title">Transiciones de clima</div>
-          <div class="card-sub" id="sankey-sub"></div>
-        </div>
-        <div class="seg" role="group" aria-label="Nivel de clases">
-          <button data-level="all" class="on">Todas las clases</button>
-          <button data-level="main">Grupos principales</button>
-        </div>
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="cambios" class="on">Cambios</button>
+      <button role="tab" data-tab="diagrama">Diagrama</button>
+      <button role="tab" data-tab="climas">Guía de climas</button>
+    </nav>
+
+    <div class="tabpane" data-pane="cambios">
+      <div class="pane-head">
+        <p class="card-sub">Superficie que pasa de un clima a otro, de mayor a menor. Toque una fila para verla en el mapa.</p>
+        <button id="btn-csv" class="ghost small">Descargar CSV</button>
       </div>
-      <div class="sankey-tools">
-        <label class="chk"><input type="checkbox" id="chk-highlight" checked> Destacar cambios</label>
-        <label class="thr">Ocultar flujos &lt; <select id="sel-thr">
+      <ol class="chg-list" id="chg-list"></ol>
+    </div>
+
+    <div class="tabpane" data-pane="diagrama" hidden>
+      <p class="card-sub" id="sankey-sub"></p>
+      <p class="explain">Cada franja une el clima de inicio (izquierda) con el de término (derecha); su grosor es la superficie.
+        <span id="sankey-howto"></span></p>
+      <div id="sankey" class="sankey"></div>
+      <details class="opts">
+        <summary>Opciones del diagrama</summary>
+        <label class="chk"><input type="checkbox" id="chk-highlight" checked> Destacar cambios (gris = se mantiene)</label>
+        <label class="thr">Ocultar flujos menores a <select id="sel-thr">
           <option value="0">0%</option><option value="0.01">0,01%</option>
           <option value="0.05" selected>0,05%</option><option value="0.1">0,1%</option>
           <option value="0.5">0,5%</option><option value="1">1%</option></select> del área</label>
-      </div>
-      <div id="sankey" class="sankey"></div>
+      </details>
       <div class="sankey-foot" id="sankey-foot"></div>
-    </section>
+    </div>
 
-    <section class="card">
-      <div class="card-head">
-        <div>
-          <div class="card-title">Principales cambios</div>
-          <div class="card-sub">Área que cambia de clase, ordenada de mayor a menor</div>
-        </div>
-        <button id="btn-csv" class="ghost small">Descargar CSV</button>
+    <div class="tabpane" data-pane="climas" hidden>
+      <div class="howto" id="howto"></div>
+      <div class="pane-head">
+        <p class="card-sub" id="climas-sub"></p>
+        <label class="chk"><input type="checkbox" id="chk-allclasses"> Mostrar todas</label>
       </div>
-      <table class="tbl" id="tbl-top">
-        <thead><tr><th>Transición</th><th class="num">km²</th><th class="num">% del territorio</th><th class="num">% de la clase de origen</th></tr></thead>
-        <tbody></tbody>
-      </table>
-    </section>
+      <div id="climas-list" class="climas-list"></div>
+    </div>
 
     <footer class="cite">
       Visor: Pablo Sarricolea (Departamento de Geografía, Universidad de Chile).<br>
@@ -96,18 +119,22 @@
     </footer>
   </aside>
 
-  <section class="mapwrap">
+  <section class="mapwrap" id="mapwrap">
     <div id="map"></div>
     <div class="map-ctl">
       <div class="seg" role="group" aria-label="Capa del mapa">
-        <button data-layer="change" class="on">Cambio</button>
-        <button data-layer="from">Inicio</button>
-        <button data-layer="to">Fin</button>
+        <button data-layer="change" class="on" title="Muestra solo la superficie que cambia de clima">Cambio</button>
+        <button data-layer="from" title="Clima del periodo inicial">Inicio</button>
+        <button data-layer="to" title="Clima del periodo final">Fin</button>
       </div>
-      <label class="op">Opacidad <input type="range" id="rng-opacity" min="0.2" max="1" step="0.05" value="0.85"></label>
-      <label class="chk"><input type="checkbox" id="chk-dest" checked> Colorear cambio por clase de destino</label>
+      <details class="map-opts">
+        <summary title="Opciones del mapa" aria-label="Opciones del mapa">⚙</summary>
+        <label class="op">Opacidad <input type="range" id="rng-opacity" min="0.2" max="1" step="0.05" value="0.85"></label>
+        <label class="chk"><input type="checkbox" id="chk-dest" checked> Colorear el cambio según el clima de destino</label>
+      </details>
     </div>
-    <div class="map-legend" id="map-legend"></div>
+    <button class="map-expand" id="btn-expand" aria-label="Ampliar mapa">⤢</button>
+    <details class="map-legend" id="map-legend" open></details>
     <div class="map-status" id="map-status"></div>
   </section>
 </main>
@@ -118,11 +145,12 @@
   <h3>Acerca de este visor</h3>
   <p>Muestra cuánta superficie de cada clase climática Köppen-Geiger se mantiene o pasa a otra clase entre dos periodos, para Sudamérica, cada país y cada región o provincia.</p>
   <ul>
+    <li><b>Cómo usarlo:</b> elija un territorio, dos periodos y (si el periodo final es futuro) un escenario de emisiones. El resumen, el mapa y el diagrama se actualizan juntos. Toque un cambio, un clima o el mapa para ver el detalle.</li>
     <li><b>Visor:</b> desarrollado por Pablo Sarricolea (Departamento de Geografía, Universidad de Chile).</li>
     <li><b>Datos:</b> mapas de 1 km de Beck et al. (2023) para 1901–1930, 1931–1960, 1961–1990, 1991–2020 y, bajo siete escenarios SSP, 2041–2070 y 2071–2099.</li>
     <li><b>Cálculo:</b> para cada celda de 1 km se cruza la clase del periodo inicial con la del final y se suma su área real (km²). Los porcentajes se expresan respecto del área total de la unidad o del área de la clase de origen.</li>
     <li><b>Mapa:</b> versión agregada (~4,6 km, moda) solo para visualización; las cifras provienen de la grilla completa de 1 km.</li>
-    <li><b>Interacción:</b> haga clic en un nodo o flujo del diagrama para destacarlo en el mapa; clic de nuevo para quitar el filtro.</li>
+    <li><b>Criterios climáticos:</b> los de Beck et al. (2018, 2023), que usan 0 °C como límite entre los grupos C y D.</li>
   </ul>
   <p class="muted">Cite: Beck, H. E., McVicar, T. R., Vergopolan, N., Berg, A., Lutsko, N. J., Dufour, A., Zeng, Z., Jiang, X., van Dijk, A. I. J. M., &amp; Miralles, D. G. (2023). <i>Scientific Data</i>, 10, 724.</p>
   <form method="dialog"><button class="primary">Cerrar</button></form>
@@ -148,6 +176,7 @@
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="vendor/d3.min.js"></script>
 <script src="vendor/d3-sankey.min.js"></script>
+<script src="js/climas.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
