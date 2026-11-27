@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Transiciones climáticas Köppen-Geiger · Sudamérica</title>
+<meta name="author" content="Pablo Sarricolea">
 <meta name="description" content="Explorador de transiciones entre climas Köppen-Geiger en Sudamérica, 1901–2099, por país y región, a partir de Beck et al. (2023).">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="css/app.css">
@@ -19,7 +20,7 @@
     </svg>
     <div>
       <div class="brand-title">Transiciones climáticas Köppen-Geiger</div>
-      <div class="brand-sub">SUDAMÉRICA · 1901–2099</div>
+      <div class="brand-sub">SUDAMÉRICA · 1901–2099 · VISOR: PABLO SARRICOLEA</div>
     </div>
   </div>
   <div class="top-actions">
@@ -88,6 +89,7 @@
     </section>
 
     <footer class="cite">
+      Visor: Pablo Sarricolea (Departamento de Geografía, Universidad de Chile).<br>
       Datos: Beck, H. E. et al. (2023). High-resolution (1 km) Köppen-Geiger maps for 1901–2099 based on constrained CMIP6 projections. <i>Scientific Data</i> 10, 724.
       Límites: Natural Earth (admin-1). Porcentajes calculados sobre área real (km²) de cada celda de 1 km.
     </footer>
@@ -115,6 +117,7 @@
   <h3>Acerca de este visor</h3>
   <p>Muestra cuánta superficie de cada clase climática Köppen-Geiger se mantiene o pasa a otra clase entre dos periodos, para Sudamérica, cada país y cada región o provincia.</p>
   <ul>
+    <li><b>Visor:</b> desarrollado por Pablo Sarricolea (Departamento de Geografía, Universidad de Chile).</li>
     <li><b>Datos:</b> mapas de 1 km de Beck et al. (2023) para 1901–1930, 1931–1960, 1961–1990, 1991–2020 y, bajo siete escenarios SSP, 2041–2070 y 2071–2099.</li>
     <li><b>Cálculo:</b> para cada celda de 1 km se cruza la clase del periodo inicial con la del final y se suma su área real (km²). Los porcentajes se expresan respecto del área total de la unidad o del área de la clase de origen.</li>
     <li><b>Mapa:</b> versión agregada (~4,6 km, moda) solo para visualización; las cifras provienen de la grilla completa de 1 km.</li>
