@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transiciones climáticas Köppen-Geiger · Sudamérica</title>
+<meta name="description" content="Explorador de transiciones entre climas Köppen-Geiger en Sudamérica, 1901–2099, por país y región, a partir de Beck et al. (2023).">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 30%22%3E%3Cpath d=%22M2 4C14 4 14 15 26 15H38%22 stroke=%22%2346aafa%22 stroke-width=%225%22 fill=%22none%22/%3E%3Cpath d=%22M2 26C14 26 14 4 26 4H38%22 stroke=%22%23f5a500%22 stroke-width=%225%22 fill=%22none%22/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 40 30" aria-hidden="true">
+      <path d="M2 4 C14 4 14 15 26 15 L38 15" stroke="#46aafa" stroke-width="5" fill="none"/>
+      <path d="M2 15 C14 15 14 26 26 26 L38 26" stroke="#c8ff50" stroke-width="5" fill="none"/>
+      <path d="M2 26 C14 26 14 4 26 4 L38 4" stroke="#f5a500" stroke-width="5" fill="none"/>
+    </svg>
+    <div>
+      <div class="brand-title">Transiciones climáticas Köppen-Geiger</div>
+      <div class="brand-sub">SUDAMÉRICA · 1901–2099</div>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button id="btn-share" class="ghost" title="Copiar enlace a esta vista">Copiar enlace</button>
+    <button id="btn-about" class="ghost">Acerca de</button>
+  </div>
+</header>
+
+<main class="layout">
+  <aside class="panel" id="panel">
+    <section class="block">
+      <label class="lbl" for="sel-country">Territorio</label>
+      <div class="row2">
+        <select id="sel-country" aria-label="País"></select>
+        <select id="sel-region" aria-label="Región"></select>
+      </div>
+      <p class="hint">También puede hacer clic en el mapa para elegir un país o una región.</p>
+    </section>
+
+    <section class="block">
+      <div class="lbl">Periodos <span class="muted" id="period-label"></span></div>
+      <div class="range" id="period-range"></div>
+    </section>
+
+    <section class="block" id="ssp-block">
+      <div class="lbl">Escenario SSP <span class="muted" id="ssp-note"></span></div>
+      <div class="ssp-buttons" id="ssp-buttons"></div>
+    </section>
+
+    <section class="kpis" id="kpis"></section>
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title">Transiciones de clima</div>
+          <div class="card-sub" id="sankey-sub"></div>
+        </div>
+        <div class="seg" role="group" aria-label="Nivel de clases">
+          <button data-level="all" class="on">Todas las clases</button>
+          <button data-level="main">Grupos principales</button>
+        </div>
+      </div>
+      <div class="sankey-tools">
+        <label class="chk"><input type="checkbox" id="chk-highlight" checked> Destacar cambios</label>
+        <label class="thr">Ocultar flujos &lt; <select id="sel-thr">
+          <option value="0">0%</option><option value="0.01">0,01%</option>
+          <option value="0.05" selected>0,05%</option><option value="0.1">0,1%</option>
+          <option value="0.5">0,5%</option><option value="1">1%</option></select> del área</label>
+      </div>
+      <div id="sankey" class="sankey"></div>
+      <div class="sankey-foot" id="sankey-foot"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title">Principales cambios</div>
+          <div class="card-sub">Área que cambia de clase, ordenada de mayor a menor</div>
+        </div>
+        <button id="btn-csv" class="ghost small">Descargar CSV</button>
+      </div>
+      <table class="tbl" id="tbl-top">
+        <thead><tr><th>Transición</th><th class="num">km²</th><th class="num">% del territorio</th><th class="num">% de la clase de origen</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <footer class="cite">
+      Datos: Beck, H. E. et al. (2023). High-resolution (1 km) Köppen-Geiger maps for 1901–2099 based on constrained CMIP6 projections. <i>Scientific Data</i> 10, 724.
+      Límites: Natural Earth (admin-1). Porcentajes calculados sobre área real (km²) de cada celda de 1 km.
+    </footer>
+  </aside>
+
+  <section class="mapwrap">
+    <div id="map"></div>
+    <div class="map-ctl">
+      <div class="seg" role="group" aria-label="Capa del mapa">
+        <button data-layer="change" class="on">Cambio</button>
+        <button data-layer="from">Inicio</button>
+        <button data-layer="to">Fin</button>
+      </div>
+      <label class="op">Opacidad <input type="range" id="rng-opacity" min="0.2" max="1" step="0.05" value="0.85"></label>
+      <label class="chk"><input type="checkbox" id="chk-dest" checked> Colorear cambio por clase de destino</label>
+    </div>
+    <div class="map-legend" id="map-legend"></div>
+    <div class="map-status" id="map-status"></div>
+  </section>
+</main>
+
+<div id="tooltip" class="tooltip" role="tooltip"></div>
+
+<dialog id="dlg-about">
+  <h3>Acerca de este visor</h3>
+  <p>Muestra cuánta superficie de cada clase climática Köppen-Geiger se mantiene o pasa a otra clase entre dos periodos, para Sudamérica, cada país y cada región o provincia.</p>
+  <ul>
+    <li><b>Datos:</b> mapas de 1 km de Beck et al. (2023) para 1901–1930, 1931–1960, 1961–1990, 1991–2020 y, bajo siete escenarios SSP, 2041–2070 y 2071–2099.</li>
+    <li><b>Cálculo:</b> para cada celda de 1 km se cruza la clase del periodo inicial con la del final y se suma su área real (km²). Los porcentajes se expresan respecto del área total de la unidad o del área de la clase de origen.</li>
+    <li><b>Mapa:</b> versión agregada (~4,6 km, moda) solo para visualización; las cifras provienen de la grilla completa de 1 km.</li>
+    <li><b>Interacción:</b> haga clic en un nodo o flujo del diagrama para destacarlo en el mapa; clic de nuevo para quitar el filtro.</li>
+  </ul>
+  <p class="muted">Cite: Beck, H. E., McVicar, T. R., Vergopolan, N., Berg, A., Lutsko, N. J., Dufour, A., Zeng, Z., Jiang, X., van Dijk, A. I. J. M., &amp; Miralles, D. G. (2023). <i>Scientific Data</i>, 10, 724.</p>
+  <form method="dialog"><button class="primary">Cerrar</button></form>
+</dialog>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="vendor/d3.min.js"></script>
+<script src="vendor/d3-sankey.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
